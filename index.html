@@ -139,13 +139,7 @@ dialog.inspect[open],#zoom{display:flex;flex-direction:column;align-items:center
 .ubox{position:relative;width:min(560px,92vw);margin:auto;animation:boxin calc(.6s*var(--q)) ease-out,shake calc(.45s*var(--q)) linear calc(1.75s*var(--q)) 2,burst calc(.35s*var(--q)) ease-in calc(2.15s*var(--q)) forwards}
 .ubox:after{content:"";position:absolute;left:8%;right:2%;bottom:-6px;height:30px;border-radius:50%;background:#000a;filter:blur(12px);z-index:-1}
 .case3d{display:block;width:100%}
-.lock{position:absolute;right:13%;top:38%;width:11%;animation:drop calc(.5s*var(--q)) ease-in calc(1.75s*var(--q)) forwards}
-.lock .sh{animation:unl calc(.25s*var(--q)) ease-out calc(1.55s*var(--q)) forwards}
-.key{position:absolute;width:28%;top:52%;right:-6%;opacity:0;transform-origin:88% 50%;animation:keyin calc(1.6s*var(--q)) ease-in-out calc(.35s*var(--q)) forwards}
 @keyframes boxin{from{transform:translateY(-60px) scale(.8);opacity:0}}
-@keyframes keyin{0%{opacity:0;transform:translate(90%,120%) rotate(-35deg)}20%{opacity:1}55%{opacity:1;transform:translate(8%,8%) rotate(-12deg)}68%{opacity:1;transform:translate(-30%,-18%) rotate(-12deg)}84%{opacity:1;transform:translate(-30%,-18%) rotate(-12deg) rotateX(180deg)}100%{opacity:0;transform:translate(-30%,-18%) rotate(-12deg) rotateX(180deg)}}
-@keyframes unl{to{transform:translateY(-7px) rotate(24deg);transform-origin:31px 28px}}
-@keyframes drop{to{transform:translateY(180px) rotate(60deg);opacity:0}}
 @keyframes shake{25%{transform:translateX(-8px) rotate(-1.5deg)}75%{transform:translateX(8px) rotate(1.5deg)}}
 @keyframes burst{to{transform:scale(1.45);filter:brightness(2.6)}}
 .flash{position:absolute;inset:0;margin:auto;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 90px 60px #fff;opacity:0;animation:fl calc(.4s*var(--q)) ease-in calc(2.1s*var(--q)) forwards}
@@ -241,6 +235,27 @@ header:after{content:"";order:4;flex-basis:100%;height:0}
 header #nHome,header #nMkt,header #nUp,header #nSw,header #nInv{order:5;flex:1 1 auto;padding:7px 4px;font-size:13px}
 #cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}#cats .cat{flex:0 0 auto}
 .hero{padding:16px}.hero h1{font-size:22px}.hero p{display:none}.sec{scroll-margin-top:110px}}
+/* odomykanie */
+#stage.unlock:not(.pre){background:radial-gradient(ellipse 55% 45% at 50% 58%,color-mix(in srgb,var(--g) 30%,transparent),transparent),radial-gradient(ellipse at 50% 0,#ffffff30,transparent 55%),linear-gradient(#141621,#232637 62%,#0d0e14 63%,#08090d);isolation:isolate}
+#stage.unlock:not(.pre) .ubox{animation:boxin calc(.55s*var(--q)) cubic-bezier(.2,1.4,.4,1),shake calc(.2s*var(--q)) linear calc(2.35s*var(--q)) 3,burst calc(.45s*var(--q)) ease-in calc(3s*var(--q)) forwards}
+.lk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;filter:drop-shadow(0 8px 8px #0009)}
+.pre .lk .ky,.pre .lk .ring,.pre .lk .spk{display:none}
+.lk .ky{opacity:0;animation:kin calc(1.45s*var(--q,1)) cubic-bezier(.3,.7,.3,1) calc(.35s*var(--q,1)) forwards}
+@keyframes kin{0%{opacity:0;transform:translate(190px,90px) rotate(-55deg) scale(1.7)}25%{opacity:1}62%{opacity:1;transform:translate(34px,0) rotate(0) scale(1.05)}74%{opacity:1;transform:translate(34px,0)}100%{opacity:1;transform:translate(-26px,0)}}
+.lk .turn{animation:trn calc(.45s*var(--q,1)) ease-in-out calc(1.75s*var(--q,1)) forwards}
+@keyframes trn{50%{transform:scaleY(.12)}100%{transform:scaleY(-1)}}
+.lk .shk{animation:opn calc(.25s*var(--q,1)) cubic-bezier(.3,1.8,.5,1) calc(2.15s*var(--q,1)) forwards;transform-origin:217px 154px}
+@keyframes opn{to{transform:translateY(-15px) rotate(32deg)}}
+.lk .fall{animation:fll calc(.65s*var(--q,1)) cubic-bezier(.5,-.4,1,1) calc(2.45s*var(--q,1)) forwards;transform-origin:200px 176px}
+@keyframes fll{to{transform:translate(-30px,200px) rotate(-70deg);opacity:0}}
+.pre .lk .shk,.pre .lk .fall{animation:none}
+.lk .ring,.lk .spk{opacity:0;animation:spk calc(.6s*var(--q,1)) ease-out calc(2.1s*var(--q,1)) forwards}
+@keyframes spk{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+.rays{position:absolute;left:50%;top:52%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;z-index:-1;pointer-events:none;background:repeating-conic-gradient(color-mix(in srgb,var(--g) 55%,transparent) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 60%);mask:radial-gradient(closest-side,#000,transparent 60%);opacity:0;animation:rayin calc(1.2s*var(--q)) ease-in calc(2.25s*var(--q)) forwards,rayspin 9s linear infinite}
+@keyframes rayin{to{opacity:1}}@keyframes rayspin{to{transform:rotate(360deg)}}
+.motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}.motes b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--g);box-shadow:0 0 8px 2px var(--g);animation:mote linear infinite}
+@keyframes mote{from{transform:translateY(0);opacity:0}20%{opacity:.9}to{transform:translateY(-75vh);opacity:0}}
+.flash{animation-delay:calc(3.05s*var(--q))!important;z-index:3}
 </style></head><body>
 <header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nSw">Swipe</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
 <nav id="cats"></nav><div id="warn" hidden></div><main id="app"></main><div id="stage"></div><dialog id="dlg"></dialog>
@@ -258,7 +273,44 @@ const $=s=>document.querySelector(s), app=$('#app');
 const money=c=>(c/100).toLocaleString('sk-SK',{minimumFractionDigits:2,maximumFractionDigits:2})+' $';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 let S=Object.assign({bal:START,inv:[],bonus:0,opened:0,spent:0,won:0,best:null,snd:true},load('sdreal',{}));
-const save=()=>{try{localStorage.setItem('sdreal',JSON.stringify(S))}catch(e){warn('Úložisko prehliadača je plné, zmeny sa neuložili. Predaj časť inventára.')}};
+/* ukladanie v tomto zariadení; skiny si pamätá podľa názvu, aby prežili aktualizáciu stránky */
+const byName=new Map(I.map((it,k)=>[it.name,k]));
+const num=(v,d=0)=>Number.isFinite(v)&&v>=0?v:d;
+function clean(o){
+  const inv=(Array.isArray(o.inv)?o.inv:[]).map(d=>{
+    if(!d||!/^[a-z0-9]{1,40}$/i.test(d.id))return null;
+    const k=d.n!==undefined?byName.get(d.n):d.i;
+    if(!I[k]||![-1,0,1,2,3,4].includes(d.w))return null;
+    return {id:d.id,i:k,n:I[k].name,w:d.w,s:d.s?1:0,f:Number.isFinite(d.f)?d.f:null,p:Number.isInteger(d.p)?d.p:undefined};
+  }).filter(Boolean);
+  const b=o.best&&typeof o.best.n==='string'&&!/[<>&"]/.test(o.best.n)?{n:o.best.n,v:num(o.best.v)}:null;
+  return {bal:num(o.bal,START),inv,bonus:Math.min(num(o.bonus),Date.now()),opened:num(o.opened),spent:num(o.spent),won:num(o.won),best:b,snd:o.snd!==false};
+}
+S=clean(S);
+const save=()=>{
+  for(const d of S.inv)d.n=I[d.i].name;
+  const put=()=>localStorage.setItem('sdreal',JSON.stringify(S));
+  try{put()}catch(e){try{localStorage.removeItem('sdprices2');put()}catch(e2){warn('Zmeny sa nepodarilo uložiť, úložisko prehliadača je plné alebo vypnuté. Stiahni si zálohu v Inventári.')}}
+};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+addEventListener('storage',e=>{if(e.key==='sdreal'&&e.newValue&&!busy){S=clean(load('sdreal',{}));head();view()}});
+function backup(){
+  save();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));
+  a.download='skindrop-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function restore(){
+  const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+  f.onchange=async()=>{
+    try{
+      const o=JSON.parse(await f.files[0].text());
+      if(!Array.isArray(o.inv)||!Number.isFinite(o.bal))throw 0;
+      if(busy||!confirm('Nahradiť súčasný inventár a zostatok zálohou?'))return;
+      S=clean(o);save();head();view();
+    }catch(e){warn('Tento súbor nie je záloha SkinDrop.')}
+  };
+  f.click();
+}
 let PR=load('sdprices2',null), busy=false, count=1, fast=false;
 const warn=t=>{const w=$('#warn');w.textContent=t;w.hidden=!t};
 
@@ -540,7 +592,17 @@ function art(c){
   <svg class="bx" viewBox="0 0 200 180"><path d="M30 104L46 90H154L170 104Z" fill="#4a5064"/><rect x="30" y="104" width="140" height="62" rx="6" fill="#2b2f3f"/><rect x="30" y="112" width="140" height="6" fill="var(--g)"/><path d="M48 104V166M152 104V166" stroke="#171a25" stroke-width="10"/><rect x="88" y="108" width="24" height="18" rx="3" fill="#d9deea"/><text x="100" y="151" text-anchor="middle" fill="var(--g)" font-size="17" font-weight="800" letter-spacing="2">${c.target?'MYSTERY':c.name.toUpperCase()}</text></svg>
   ${c.target?'<b class="q">?</b>':top?`<img class="w" ${pic(I[top[top.length-1]].img)}>`:''}</div>`;
 }
-const LOCK=`<svg class="lock" viewBox="0 0 40 56"><path class="sh" d="M9 28V16a11 11 0 0 1 22 0v12" fill="none" stroke="#c9d1de" stroke-width="5"/><rect x="3" y="25" width="34" height="29" rx="5" fill="#d8a73a"/><circle cx="20" cy="37" r="4" fill="#3a2a05"/><path d="M18 39h4l2 9h-8z" fill="#3a2a05"/></svg>`;
+const LOCK=`<svg class="lk" viewBox="0 0 400 300"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#eab63c"/><stop offset=".55" stop-color="#b9821c"/><stop offset="1" stop-color="#f3cd62"/></linearGradient>
+<linearGradient id="ls" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8798"/><stop offset=".45" stop-color="#f4f7fc"/><stop offset="1" stop-color="#8c96a8"/></linearGradient>
+<clipPath id="kc"><rect x="200" y="0" width="400" height="300"/></clipPath></defs>
+<g class="fall"><path class="shk" d="M183 154V136a17 17 0 0 1 34 0v18" fill="none" stroke="url(#ls)" stroke-width="9" stroke-linecap="round"/>
+<rect x="168" y="150" width="64" height="54" rx="10" fill="url(#lg)" stroke="#5a3d07" stroke-width="2.5"/><path d="M176 157h48" stroke="#fff8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="200" cy="175" r="8" fill="#2a1c02"/><path d="M196 178h8l3 15h-14z" fill="#2a1c02"/>
+<g clip-path="url(#kc)"><g transform="translate(200 176)"><g class="ky"><g class="turn">
+<path d="M0-4L8-7H62V7H48V17H39V7H32V13H23V7H8L0 4Z" fill="url(#lg)" stroke="#5a3d07" stroke-width="2"/><rect x="58" y="-11" width="10" height="22" rx="3" fill="url(#lg)" stroke="#5a3d07" stroke-width="2"/>
+<path fill-rule="evenodd" d="M90-25a25 25 0 1 1-.1 0zM97-10a10 10 0 1 0 .1 0z" fill="url(#lg)" stroke="#5a3d07" stroke-width="2.5"/><path d="M76-12a20 20 0 0 1 20-8" fill="none" stroke="#fffb" stroke-width="3" stroke-linecap="round"/></g></g></g></g></g>
+<g transform="translate(200 176)"><circle class="ring" r="30" fill="none" stroke="#fff2b0" stroke-width="4"/><g class="spk" stroke="#ffe27a" stroke-width="4" stroke-linecap="round">${Array.from({length:14},(_,i)=>`<path transform="rotate(${i*360/14})" d="M${30+i%3*5} 0h${14+i%4*6}"/>`).join('')}</g></g></svg>`;
 let view=home;
 const go=v=>{view=v;v();scrollTo(0,0)};
 const priceList=c=>c.tiers.flat().map(k=>I[k]);
@@ -597,11 +659,11 @@ function openCase(c){
     st.innerHTML=`<div class="uhead"><h2>Otvoriť bedňu</h2><p>Odomykáš <b>${c.name}</b>${count>1?' · '+count+'×':''}</p><p>ⓘ Túto bedňu možno otvoriť iba raz</p></div>
     <div class="ubox">${c.custom?art(c):`<img class="case3d" src="${window.LOCAL?'obrazky/'+fh(c.img)+'.png':c.img}" data-r="${c.img}" onerror="imgErr(this)" alt="">`}
       ${LOCK}
-      <svg class="key" viewBox="0 0 80 32"><g fill="#f2c94c" stroke="#8a6a12" stroke-width="1.5"><path d="M30 13H72v6h-5v7h-6v-7h-5v5h-6v-5H30z"/><path d="M18 3a13 13 0 1 0 .1 0zm0 8a5 5 0 1 1-.1 0z" fill-rule="evenodd"/></g></svg>
-      <i class="flash"></i></div>`;
+      <i class="flash"></i></div><div class="rays"></div><div class="motes">${Array.from({length:22},()=>`<b style="left:${(rnd()*100).toFixed(1)}%;animation-delay:-${(rnd()*4).toFixed(2)}s;animation-duration:${(3+rnd()*3).toFixed(2)}s"></b>`).join('')}</div>`;
+    st.style.setProperty('--g',c.col||'#ffc24a');
     const q=fast?.3:1;
-    [[1000,900],[1300,1250],[1750,240],[2100,160]].forEach(([ms,f])=>setTimeout(()=>beep(f,f<300?.3:.07,.12),ms*q));
-    setTimeout(spin,2500*q);
+    [[1150,700],[1500,1000],[1700,1250],[1950,1700],[2500,200],[2700,200],[3050,110]].forEach(([ms,f])=>setTimeout(()=>beep(f,f<300?.3:.07,.12),ms*q));
+    setTimeout(spin,3450*q);
     function spin(){
     st.className='open'+(count>1?' multi':'');
     st.innerHTML=`<div><h2>Otváram bedňu</h2><p>${c.name}</p></div><div class="reels">`+wins.map(d=>`<div class="reel"><div class="strip">${Array.from({length:WIN+8},(_,j)=>j===WIN?card(I[d.i],'',!!d.s,false):card(pickItem(c),'',false,false)).join('')}</div></div>`).join('')+'</div>'+(count>1?'<div class="opening">Otváram…</div>':'');
@@ -673,10 +735,12 @@ function inventory(){
   view=inventory;
   const total=S.inv.reduce((a,d)=>a+val(d),0), back=S.inv.reduce((a,d)=>a+net(val(d)),0);
   app.innerHTML=`<h2>Inventár · ${money(total)}</h2><div class="stats">Otvorené bedne: ${S.opened} · minuté na bedne: ${money(S.spent)} · hodnota dropov: ${money(S.won)}${S.best?` · najlepší drop: ${S.best.n} (${money(S.best.v)})`:''}</div>
-  <div class="ctrl"><button class="pri" id="all" ${back?'':'disabled'}>Predať všetko za ${money(back)}</button><button id="reset">Začať odznova</button></div>
+  <div class="ctrl"><button class="pri" id="all" ${back?'':'disabled'}>Predať všetko za ${money(back)}</button><button id="reset">Začať odznova</button><button id="bk">💾 Zálohovať</button><button id="rs">Obnoviť zo zálohy</button></div>
+  <p class="stats">Skiny, peniaze a štatistiky sa ukladajú automaticky v tomto prehliadači na tomto zariadení. Do iného zariadenia ich prenesieš zálohou.</p>
   <div class="items">${S.inv.map(d=>dropCard(d,`<button data-id="${d.id}" ${val(d)?'':'disabled'}>${val(d)?"Predať za "+money(net(val(d))):"Cena neznáma"}</button>`)).join('')||'<p class="stats">Zatiaľ nič.</p>'}</div>`;
   app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sell([b.dataset.id]);const y=scrollY;inventory();scrollTo(0,y)});
   $('#all').onclick=()=>{if(confirm('Predať celý inventár?')){sell(S.inv.map(d=>d.id));inventory()}};
+  $('#bk').onclick=backup;$('#rs').onclick=restore;
   $('#reset').onclick=()=>{if(confirm('Vymazať inventár aj štatistiky?')){S={bal:START,inv:[],bonus:0,opened:0,spent:0,won:0,best:null,snd:S.snd};save();head();inventory()}};
 }
 const CATS=[[0,'Nože','<path d="M3 19C6 9 13 4 21 3c-2 8-8 13-14 13l-2 4z"/>'],[1,'Rukavice','<path d="M7 22v-6L3 11l2-2 3 3V4h2v7h1V2h2v9h1V3h2v8h1V5h2v11l-2 6z"/>'],[2,'Pušky','<path d="M1 10h22v3h-9l-1 6h-3l1-6H8l-3 4H1l3-5z"/>'],[3,'Ostreľovacie','<path d="M1 12h22v2h-8l-1 5h-3l1-5H7l-3 3H1zM7 7h9v3H7z"/>'],[4,'Pištole','<path d="M3 7h18v5h-9l-2 8H5l2-8H3z"/>'],[5,'Agenti','<path d="M12 2a7 7 0 017 7c0 3-2 4-2 6v2h-3v5H8v-6l-3-2 1-4a7 7 0 016-8z"/>'],[6,'SMG','<path d="M2 7h20v5h-5v8h-4v-8h-2l-1 6H6l1-6H2z"/>'],[7,'Prívesky','<path d="M12 1a4 4 0 011 8v2l4 4-2 8H9l-2-8 4-4V9a4 4 0 011-8zm0 2a2 2 0 100 4 2 2 0 000-4z"/>'],[8,'Nálepky','<path d="M12 21L3 12C0 8 3 3 7 3c2 0 4 1 5 3 1-2 3-3 5-3 4 0 7 5 4 9z"/>'],[9,'Bedne a kapsuly','<path d="M2 9l4-4h15l1 3v9l-4 3H3l-1-3z"/>'],[10,'Ďalšie','<path d="M2 9h20v4h-6v7h-4v-7H2z"/>']];
