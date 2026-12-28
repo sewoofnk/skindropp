@@ -168,8 +168,29 @@ dialog.inspect[open],#zoom{display:flex;flex-direction:column;align-items:center
 .pvb{position:sticky;bottom:0;background:#1c1f26;margin-top:auto;display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:12px 0;border-top:1px solid #fff3}
 .pvb span{margin-right:auto;font-size:14px}.pvb button{width:auto;margin:0;border-radius:2px;padding:8px 26px}
 #okgo{background:#e8e8e8;color:#111;font-weight:800}#okgo small{display:block;font-weight:500}#nogo{background:none;border:0}
+.advg{grid-template-columns:repeat(5,1fr)}@media(max-width:900px){.advg{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.advg{grid-template-columns:repeat(2,1fr)}}
+.xa.adv{aspect-ratio:300/260;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--g) 40%,transparent))}
+.xa.adv img.gun,.scene .xa.adv img.gun{position:absolute;left:12%;top:34%;width:84%;height:44%;object-fit:contain;transform:rotate(-24deg);filter:drop-shadow(0 6px 5px #000a);animation:none}
+.advg .xt{position:relative}.advg .xp{position:absolute;right:4px;top:0;background:#0c0c0f;color:#fff}
+.xa.sx{aspect-ratio:300/260;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--g) 35%,transparent))}
+.xa.sx img.gun,.scene .xa.sx img.gun{position:absolute;left:8%;top:14%;width:86%;height:56%;object-fit:contain;transform:rotate(-30deg);filter:drop-shadow(0 8px 5px #000b);animation:none}
+.xa.capsule img.gun,.scene .xa.capsule img.gun{left:31%;top:14%;width:38%;height:36%;transform:none}
+.xa.medal img.gun{transform:rotate(38deg);top:24%}
+.xa.neon{aspect-ratio:220/300;border-radius:8px;overflow:hidden;filter:none}.xa.neon img.gun,.scene .xa.neon img.gun{top:22%;height:50%;transform:rotate(-40deg)}
+.tall .xt .xp{right:8px;top:8px}
+.sw{display:grid;grid-template-columns:280px 1fr;gap:12px}@media(max-width:800px){.sw{grid-template-columns:1fr}}
+.swc,.swt{background:#22222d;border-radius:8px;padding:16px}.swc input{width:100%;accent-color:#d8a73a}.swc label{font-size:13px}
+.swl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:12px}.swl span:first-child{color:#d6ff6b}.swl span:last-child{color:#ff4a5c}
+.swc .pri{width:100%}.swc p{font-size:13px;color:#a5a0c0}
+.swt{display:grid;grid-template-columns:1fr minmax(120px,1.3fr) 1fr;gap:10px;align-items:center;overflow:hidden}
+.sws{text-align:center;min-width:0}.sws small{color:#a5a0c0}.swq{font-size:44px;color:#555a70;padding:30px 0}
+.swm{background:#2f3244;border-radius:10px;min-height:240px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:8px;touch-action:pan-y;cursor:grab;transition:transform .7s ease-in,opacity .7s}
+.swm span{color:#a5a0c0;font-size:14px}.swm.goL{transform:translateX(-110%) rotate(-14deg);opacity:0}.swm.goR{transform:translateX(110%) rotate(14deg);opacity:0}
+.swm.got{transition:none;box-shadow:0 0 0 3px #ff4a5c}.swm.got.hi{box-shadow:0 0 0 3px #6ee787,0 0 30px #6ee78777}
+.logo{cursor:pointer}
+@media(min-width:901px){.xg.tall{grid-template-columns:repeat(6,1fr)}}
 </style></head><body>
-<header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
+<header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nSw">Swipe</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
 <nav id="cats"></nav><div id="warn" hidden></div><main id="app"></main><div id="stage"></div><dialog id="dlg"></dialog>
 <footer>Simulátor na zábavu. Peniaze sú fiktívne, nedajú sa vložiť ani vybrať. <span id="upd"></span><br>Data by <a href="https://tastyrock.com" target="_blank" rel="noopener">TastyRock</a> · Nesúvisí so spoločnosťou Valve.</footer>
 <script src="obrazky/ok.js" onerror="this.remove()"></script>
@@ -291,7 +312,7 @@ function evOf(it){
 let evs=null,evT=0;
 function priced(){
   if(!PR)return [];
-  if(evT!==PR.t){evT=PR.t;evs=I.map((it,k)=>({k,it,v:[0,1,2,3,4,6,10].includes(it.cat)?evOf(it):0})).filter(x=>x.v>0&&x.it.name.includes(' | ')).sort((a,b)=>a.v-b.v)}
+  if(evT!==PR.t){evT=PR.t;evs=I.map((it,k)=>({k,it,v:[0,1,2,3,4,6,8,10].includes(it.cat)?evOf(it):0})).filter(x=>x.v>0&&x.it.name.includes(' | ')).sort((a,b)=>a.v-b.v)}
   return evs;
 }
 const spread=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.floor((i+.5)*a.length/n)]);
@@ -300,10 +321,11 @@ function build(c){
   if(c.cache&&c.cache.t===PR.t)return c.cache;
   let tiers;
   if(c.target){
-    const all=priced(), T=c.target, rng=(a,b)=>all.filter(x=>x.v>=a*T&&x.v<b*T);
+    const all=priced().filter(x=>c.only?c.only(x.it):x.it.cat!==8), T=c.target, rng=(a,b)=>all.filter(x=>x.v>=a*T&&x.v<b*T);
     tiers=[spread(rng(.1,.55),7),spread(rng(.55,1.1),6),spread(rng(1.1,2.5),4),spread(rng(2.5,6),3),spread(rng(6,20),3)];
+    if(c.only&&tiers.flat().length<6){const l=spread(all,23),cut=[0,7,13,17,20,23];tiers=[0,1,2,3,4].map(i=>l.slice(cut[i],cut[i+1]))}
   }else{
-    const l=priced().filter(x=>c.pick(x.it)), n=l.length;
+    const l=priced().filter(x=>x.it.cat!==8&&c.pick(x.it)), n=l.length;
     const cut=[0,.45,.7,.87,.96,1].map(q=>Math.round(q*n));
     tiers=[0,1,2,3,4].map(i=>l.slice(cut[i],cut[i+1]));
   }
@@ -313,11 +335,66 @@ function build(c){
 }
 const xc=(o)=>Object.assign({custom:true,get tiers(){return build(this).tiers}},o);
 const XCASES=[
+  ...[['Divoká džungľa','#8fd13f','jungle',23,i=>i.cat===6],['Hlbina','#2fc4ff','sea',370,i=>i.cat===3],['Sneženie','#bfe6ff','snow',1160,i=>i.cat===0],['Snová lúka','#ffc45c','meadow',5350,i=>i.cat===0],['Posledný výlet','#ff7a3c','autumn',13000,i=>i.cat===0]]
+    .map(([n,col,scene,target,weapon])=>xc({name:n,group:'Dobrodružné bedne',col,scene,target,weapon})),
   ...[['Black','#cfd6ff','smoke',140],['Acid','#a8ff1f','drip',200],['Fire','#ff4a1c','fire',430],['Ice','#4aa8ff','ice',1180],['Lightning','#2fc4ff','bolt',2060],['Magic','#ff2fb0','orb',3900]]
     .map(([n,col,fx,target])=>xc({name:n,group:'Mystery bedne',col,fx,target})),
   ...[['Gloves','#c8e03a','smoke'],['Glock-18','#ff3d6e','drip'],['USP-S','#ffb020','fire'],['Desert Eagle','#4ddc4a','drip'],['P250','#ff8a1f','orb'],['Tec-9','#b64dff','bolt']]
     .map(([n,col,fx])=>xc({name:n,group:'Zbraňové bedne',col,fx,pick:n==='Gloves'?i=>i.cat===1:i=>i.name.startsWith(n+' | ')}))
 ];
+/* dobrodružné bedne: vlastné kreslené postavy */
+const ol='stroke="#14120f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const leaf=(x,y,r,c,s=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C10-18 34-18 46 0C34 18 10 18 0 0Z" fill="${c}" ${ol}/><path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M3 0H40" stroke="#0006" stroke-width="2"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const rep_=(a,f)=>a.map(p=>f(...p)).join('');
+const SCN={
+ jungle:{box:['#7f9436','#4c5c22'],shirt:['#6f7f45','#45522a'],skin:'#c99a72',
+  back:()=>rep_([[62,150,-150],[60,120,-120],[238,130,-40],[236,165,-10],[205,95,-70],[85,95,-100]],(x,y,r)=>leaf(x,y,r,'#3f7a2e',1.3)),
+  head:`<path d="M112 80Q112 42 150 42Q188 42 188 80L178 74Q150 62 122 74Z" fill="#59663a" ${ol}/><path d="M112 78Q100 80 104 100" fill="none" stroke="#20241c" stroke-width="7"/><rect x="98" y="84" width="18" height="26" rx="8" fill="#2d3326" ${ol}/><rect x="184" y="84" width="18" height="26" rx="8" fill="#2d3326" ${ol}/>`,
+  face:`<path d="M126 92h18M156 92h18" stroke="#3b2a1a" stroke-width="5"/>`,
+  front:()=>`<path d="M55 205C90 185 70 245 110 232C140 225 120 262 165 258" fill="none" stroke="#3f7a2e" stroke-width="5"/>`+rep_([[72,200,30],[108,232,-30],[148,252,20],[228,215,-20],[232,240,40]],(x,y,r)=>leaf(x,y,r,'#5da53c',.6))},
+ sea:{box:['#e0b33a','#9c7418'],shirt:['#e2a57c','#bd7f58'],skin:'#e2a57c',
+  back:()=>`<path d="M40 240C10 150 60 140 55 95C90 120 90 80 120 75C150 40 200 60 215 90C250 85 240 130 265 140C285 190 250 200 262 240Z" fill="#1d9bd1" ${ol}/><path d="M62 210C50 160 90 150 85 120M232 200C255 165 225 150 228 118" fill="none" stroke="#bfeeff" stroke-width="7" stroke-linecap="round"/>`+rep_([[238,70],[258,100]],(x,y)=>`<path d="M${x} ${y}q14-12 28 0q-14 12-28 0l-9 8v-16z" fill="#ff9d3b" ${ol}/>`)+rep_([[60,80,7],[75,55,4],[222,48,5],[248,160,6]],(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#bfeeff" stroke-width="3"/>`),
+  head:`<path d="M113 82Q108 40 150 40Q196 40 188 84Q176 58 152 62Q126 58 113 82Z" fill="#c4521f" ${ol}/><rect x="118" y="76" width="64" height="28" rx="12" fill="#8fe3ff" fill-opacity=".55" stroke="#1d2a33" stroke-width="6"/><path d="M186 92Q205 90 200 50" fill="none" stroke="#e8432f" stroke-width="7" stroke-linecap="round"/>`,
+  face:`<path d="M122 112Q150 156 178 112Q165 126 150 122Q135 126 122 112Z" fill="#b04a1c" ${ol}/>`,
+  front:()=>`<path d="M45 232q20-18 40 0t40 0t40 0t40 0t50 0v18H45z" fill="#3fc2ee" ${ol}/>`},
+ snow:{box:['#8fd4ff','#3f7fc4'],shirt:['#b8323f','#7a1c29'],skin:'#8a5a3c',
+  back:()=>`<g ${ol}><path d="M64 60l14-6l44 176l-14 4z" fill="#3a6fd8"/><path d="M90 48l13-3l26 180l-14 3z" fill="#e8eef8"/></g>`+rep_([[52,110],[240,70],[252,150],[215,45],[45,180],[230,110]],(x,y)=>`<path d="M${x-7} ${y}h14M${x} ${y-7}v14M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10" stroke="#e8f7ff" stroke-width="2"/>`),
+  head:`<path d="M110 82Q110 38 150 38Q190 38 190 82Z" fill="#2c3442" ${ol}/><rect x="108" y="66" width="84" height="16" rx="8" fill="#ff8a2a" ${ol}/><path d="M118 74h24M158 74h24" stroke="#ffe6a8" stroke-width="7" stroke-linecap="round"/>`,
+  face:`<path d="M128 116Q150 136 172 116Q170 140 150 142Q130 140 128 116Z" fill="#1c1410"/>`,
+  front:()=>`<path d="M58 172q14-14 34-6q16-14 36 0H62zM182 170q20-16 36-2q14-6 24 8H182z" fill="#fff" ${ol}/><g fill="#d8f3ff" ${ol}>${[72,96,200,222].map(x=>`<path d="M${x} 176h12l-6 26z"/>`).join('')}</g><path d="M40 246q22-20 52-6q30-14 58 2q34-16 62 0q30-8 48 8v8H40z" fill="#fff" ${ol}/>`},
+ meadow:{box:['#d99a45','#96591f'],shirt:['#f1f1ea','#c2c2b8'],skin:'#f0c3a0',
+  back:()=>rep_([[58,190,-105],[70,205,-135],[232,195,-60],[244,210,-30]],(x,y,r)=>leaf(x,y,r,'#62b344',1.1))+`<g transform="translate(70 66)" ${ol}><circle r="17" fill="#d8322c"/><path d="M0-17V17" /><circle cy="-19" r="8" fill="#14120f"/></g>`+dot(63,62,3.5,'#14120f')+dot(78,72,3.5,'#14120f'),
+  head:`<path d="M110 84Q104 36 152 38Q196 40 190 86Q180 70 170 70L120 72Z" fill="#2e2f36" ${ol}/><rect x="112" y="64" width="78" height="14" rx="7" fill="#43454f" ${ol}/><path d="M116 76q-8 18 2 34" fill="none" stroke="#c2631f" stroke-width="9"/>`,
+  face:`<g fill="none" stroke="#3a2a1a" stroke-width="3"><circle cx="136" cy="94" r="12"/><circle cx="166" cy="94" r="12"/><path d="M148 94h6"/></g>`,
+  front:()=>`<path d="M146 148l8 0l8 44l-12 14l-12-14z" fill="#e2641f" ${ol}/>`+[[62,230],[88,244],[214,240],[240,226]].map(([x,y])=>[0,72,144,216,288].map(a=>dot(x+8*Math.cos(a*Math.PI/180),y+8*Math.sin(a*Math.PI/180),6,'#fff')).join('')+dot(x,y,5,'#ffc62b')).join('')},
+ autumn:{box:['#e8863a','#a2481a'],shirt:['#d9d2c4','#a79f90'],skin:'#c78f66',
+  back:()=>`<g ${ol}><path d="M58 118q-4-50 16-66l22 4q-14 30-6 66z" fill="#f4e7cc"/><path d="M28 66Q34 14 90 20Q136 28 130 62Q80 46 28 66Z" fill="#e8782a"/></g>`+dot(62,40,6,'#ffe9c2')+dot(90,34,4,'#ffe9c2')+dot(108,46,5,'#ffe9c2')+rep_([[232,80,20],[252,130,-30],[214,50,60],[40,150,-50],[245,190,40]],(x,y,r)=>leaf(x,y,r,'#d6531f',.55)),
+  head:`<path d="M112 90Q108 40 150 40Q192 40 188 90L182 132Q150 150 118 132Z" fill="#1d1c22" ${ol}/><rect x="120" y="82" width="60" height="22" rx="11" fill="#c78f66" ${ol}/>`,
+  face:`<path d="M128 90l16 5M172 90l-16 5" stroke="#14120f" stroke-width="4"/>`,
+  front:()=>rep_([[50,232,-20],[86,246,15],[200,246,-15],[236,232,30]],(x,y,r)=>leaf(x,y,r,'#e09a1f',.6))}
+};
+function advSvg(c){
+  const s=SCN[c.scene], g=c.scene;
+  const grad=(id,a)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a[0]}"/><stop offset="1" stop-color="${a[1]}"/></linearGradient>`;
+  return `<svg viewBox="0 0 300 260"><defs>${grad('b-'+g,s.box)}${grad('s-'+g,s.shirt)}</defs>
+  <ellipse cx="150" cy="250" rx="112" ry="9" fill="#0009"/>${s.back()}
+  <path d="M66 162L84 132H216L234 162Z" fill="${s.box[1]}" ${ol}/>
+  <path d="M94 190Q92 130 126 124H174Q208 130 206 190Z" fill="url(#s-${g})" ${ol}/><path d="M138 126q12 14 24 0" fill="none" ${ol}/>
+  <rect x="137" y="112" width="26" height="20" fill="${s.skin}"/>
+  <path d="M118 80Q118 56 150 56Q182 56 182 80V100Q182 130 150 130Q118 130 118 100Z" fill="${s.skin}" ${ol}/>
+  <circle cx="137" cy="95" r="3.5" fill="#14120f"/><circle cx="164" cy="95" r="3.5" fill="#14120f"/><path d="M150 98l-4 12h7M140 119q10 5 20 0" fill="none" stroke="#5a3420" stroke-width="2.5"/>
+  ${s.face}${s.head}
+  <rect x="62" y="160" width="176" height="86" rx="10" fill="url(#b-${g})" ${ol}/><rect x="58" y="158" width="184" height="18" rx="6" fill="${s.box[0]}" ${ol}/>
+  <path d="M90 178v66M210 178v66" stroke="#0005" stroke-width="14"/><path d="M110 196h80M110 228h80" stroke="#0004" stroke-width="4"/>
+  <circle cx="150" cy="212" r="15" fill="#1c1a17" ${ol}/><path d="M150 201l11 11l-11 11l-11-11z" fill="#ffb02e"/>
+  ${s.front()}</svg>`;
+}
+/* ruky sú nad zbraňou */
+function advHands(c){
+  const s=SCN[c.scene], arm=(d,x,y)=>`<path d="${d}" fill="none" stroke="#14120f" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${s.shirt[0]}" stroke-width="24" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="14" fill="${c.scene==='autumn'||c.scene==='snow'?'#2b2b31':s.skin}" ${ol}/>`;
+  return `<svg viewBox="0 0 300 260">${arm('M106 142Q64 160 96 172',106,170)}${arm('M194 142Q240 150 208 146',200,144)}</svg>`;
+}
 /* kresba bedne */
 const FX={
   fire:'<path class="f" d="M25 130C5 95 35 80 30 50C55 70 50 90 62 95C55 55 90 45 85 8C120 40 105 65 125 75C130 55 140 50 138 30C170 60 150 85 160 92C170 80 175 72 172 55C198 85 190 112 175 130Z"/>',
@@ -327,7 +404,80 @@ const FX={
   orb:'<g class="l"><path d="M25 125C-5 70 60 75 40 30M175 125C210 75 140 80 165 28M100 70C70 40 120 35 100 8"/></g><g class="p"><circle cx="40" cy="30" r="8"/><circle cx="165" cy="28" r="9"/><circle cx="100" cy="8" r="6"/></g>',
   smoke:'<g class="f"><circle cx="42" cy="100" r="30"/><circle cx="68" cy="62" r="24"/><circle cx="108" cy="48" r="30"/><circle cx="148" cy="72" r="28"/><circle cx="165" cy="108" r="24"/></g>'
 };
+/* ďalšie série bední: vlastné kresby */
+const rnd2=s=>{let a=s;return ()=>(a=(a*9301+49297)%233280)/233280};
+function gdef(id,a,b){return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`}
+const mix=(c,p,w='#000')=>`color-mix(in srgb,${c} ${p}%,${w})`;
+function chest(c,id){
+  const r=rnd2(c.name.length*97+c.name.charCodeAt(0)), d=c.deco, col=c.col;
+  const many=(n,f)=>Array.from({length:n},()=>f(46+r()*208,r())).join('');
+  const inside={
+    silk:'', crystal:many(16,(x,k)=>`<path d="M${x} ${112+k*40}l9 16l-4 34h-10l-4-34z" fill="${mix(col,40+k*50|0,'#fff')}" ${ol}/>`),
+    hay:many(90,(x,k)=>`<path d="M${x} ${158+k*16}q${k*30-15} -${18+k*26} ${k*50-25} -${20+k*14}" fill="none" stroke="${k>.5?'#e7bd45':'#b98a22'}" stroke-width="2.5"/>`),
+    gold:many(26,(x,k)=>`<ellipse cx="${x}" cy="${150+k*22}" rx="14" ry="8" fill="#ffd34d" ${ol}/>`),
+    slime:`<path d="M58 165q10-45 40-22q22-42 52-10q34-30 50 6q38-20 40 26z" fill="${col}" ${ol}/>`,
+    pearl:many(22,(x,k)=>`<circle cx="${x}" cy="${146+k*24}" r="${8+k*6}" fill="#cfd6ea" ${ol}/>`),
+    leaf:many(14,(x,k)=>leaf(x-20,150+k*14,-150+k*120,'#4f9a3a',.8)),
+    gems:many(12,(x,k)=>`<path d="M${x} ${142+k*22}l12 10l-12 16l-12-16z" fill="${k>.5?'#e8f6ff':mix(col,55,'#fff')}" ${ol}/>`)
+  }[d]||'';
+  const outside={
+    silk:`<path d="M44 150Q10 190 34 236Q60 214 84 242Q70 190 96 166Z" fill="${mix(col,80)}" ${ol}/>`,
+    slime:`<path d="M30 244q14-14 52-8q20-22 26 4q50-16 80 4q40-18 82 2q-10 14-60 12q-60 8-120 2q-48 2-60-16z" fill="${col}" ${ol}/><path d="M80 170v34q7 12 14 0v-20q8 26 16 2v-16z" fill="${col}" ${ol}/>`,
+    gold:many(12,(x,k)=>`<ellipse cx="${x}" cy="${234+k*14}" rx="16" ry="7" fill="#ffc62b" ${ol}/>`),
+    hay:many(30,(x,k)=>`<path d="M${x} ${238+k*12}q14-10 30-2" fill="none" stroke="#d9a93a" stroke-width="3"/>`),
+    crystal:many(7,(x,k)=>`<path d="M${x} ${214+k*14}l10 14l-5 20h-10l-5-20z" fill="${mix(col,70,'#fff')}" ${ol}/>`),
+    leaf:many(9,(x,k)=>leaf(x-24,230+k*12,-30+k*60,'#3f8a30',.7))
+  }[d]||'';
+  const lid=d==='pearl'
+    ?`<path d="M50 160Q30 60 150 34Q270 60 250 160Z" fill="url(#l-${id})" ${ol}/><path d="M150 150L150 44M150 150L96 60M150 150L204 60M150 150L64 100M150 150L236 100" stroke="#0005" stroke-width="5" fill="none"/>`
+    :`<path d="M58 160L68 62Q70 46 88 44H212Q230 46 232 62L242 160Z" fill="url(#l-${id})" ${ol}/><path d="M76 148L84 66H216L224 148Z" fill="#0007"/>`;
+  return `<svg viewBox="0 0 300 260"><defs>${gdef('l-'+id,mix(col,80,'#fff'),mix(col,45))}${gdef('f-'+id,col,mix(col,40))}<radialGradient id="h-${id}"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="150" cy="250" rx="118" ry="9" fill="#0009"/>${lid}<ellipse cx="150" cy="150" rx="100" ry="62" fill="url(#h-${id})"/>${inside}
+  <rect x="48" y="164" width="204" height="80" rx="12" fill="url(#f-${id})" ${ol}/><rect x="42" y="158" width="216" height="18" rx="7" fill="${mix(col,75,'#fff')}" ${ol}/>
+  <path d="M82 178v64M218 178v64" stroke="#0006" stroke-width="16"/><path d="M58 190h14M58 204h14M58 218h14M228 190h14M228 204h14M228 218h14" stroke="#fff6" stroke-width="5"/>
+  <circle cx="150" cy="208" r="20" fill="#e9c56a" ${ol}/><path d="M150 194l13 14l-13 14l-13-14z" fill="${mix(col,60)}"/>${outside}</svg>`;
+}
+function capsule(c,id){
+  return `<svg viewBox="0 0 300 260"><defs>${gdef('k-'+id,mix(c.col,85,'#fff'),mix(c.col,55))}</defs><ellipse cx="150" cy="250" rx="80" ry="9" fill="#0009"/>
+  <path d="M82 140Q82 20 150 20Q218 20 218 140Z" fill="#cfe4ff22" stroke="#e8f2ff" stroke-width="3"/><path d="M100 110Q102 46 138 34" fill="none" stroke="#fff9" stroke-width="7" stroke-linecap="round"/>
+  <path d="M76 140H224Q224 246 150 246Q76 246 76 140Z" fill="url(#k-${id})" ${ol}/><rect x="72" y="132" width="156" height="16" rx="8" fill="#c9d1de" ${ol}/><path d="M150 172l20 22l-20 22l-20-22z" fill="#e9c56a" ${ol}/></svg>`;
+}
+function medal(c){
+  return `<svg viewBox="0 0 300 260"><circle cx="150" cy="135" r="92" fill="#2a2a31" ${ol}/><circle cx="150" cy="135" r="70" fill="#1b1b21" stroke="${c.col}" stroke-width="7" stroke-dasharray="34 12"/><circle cx="150" cy="135" r="46" fill="${c.col}" opacity=".22"/></svg>`;
+}
+function neon(c){
+  return `<svg viewBox="0 0 220 300" preserveAspectRatio="none"><rect width="220" height="300" fill="${mix(c.col,18,'#08080d')}"/>${Array.from({length:12},(_,y)=>`<path d="M0 ${y*26}H220${[0,1,2,3,4,5].map(x=>`M${x*44+(y%2)*22} ${y*26}v26`).join('')}" stroke="#ffffff14"/>`).join('')}
+  <circle cx="110" cy="140" r="88" fill="none" stroke="${c.col}" stroke-width="16" opacity=".3"/><circle cx="110" cy="140" r="88" fill="none" stroke="${c.col}" stroke-width="5"/><circle cx="110" cy="140" r="72" fill="none" stroke="#fffc" stroke-width="3" stroke-dasharray="26 14"/>${c.deco==='chain'?`<g fill="none" stroke="${c.col}" stroke-width="7" opacity=".85">${Array.from({length:11},(_,i)=>`<ellipse cx="${i*22}" cy="${285-i*27}" rx="${i%2?8:19}" ry="${i%2?19:10}" transform="rotate(-38 ${i*22} ${285-i*27})"/>`).join('')}</g>`:''}</svg>`;
+}
+function capArt(c){const l=build(c).tiers.flat().map(k=>I[k]);return l.length?l.at(-1):null}
+const SERIES=[];
+function series(group,style,weapon,list){
+  for(const [name,col,target,deco,pick] of list)SERIES.push(Object.assign({name,group,style,col,target,deco,weapon:pick||weapon}));
+}
+const knife=i=>i.cat===0, glove=i=>i.cat===1, awp=i=>i.name.startsWith('AWP '), ak=i=>i.name.startsWith('AK-47 '), rifle=i=>i.cat===2, pistol=i=>i.cat===4, sticker=i=>i.cat===8;
+series('★ Bestsellery','neon',pistol,[['Banánová','#ffa200',100,'chain'],['Sme späť','#3fe05a',465,'chain',knife],['Kráľovská','#ff1fb4',1100,'chain',rifle],['Čmeliak','#ff7a12',2080,'chain',i=>i.cat===6],['Stroj','#f5b400',5045,'chain',ak],['Dážď','#9b3cff',6450,'chain',knife]]);
+series('Imperial bedne','chest',knife,[['Červený hodváb','#e0342b',280,'silk',glove],['Doppler efekt','#5b4bff',740,'crystal'],['Smaragdová žila','#22b573',1770,'gems'],['Koralová čepeľ','#3d7fd0',5400,'pearl'],['Posvätný lotos','#6c9a3c',12500,'leaf',ak],['Dračí dych','#b8741f',26000,'gold',awp]]);
+series('Farebné bedne','chest',knife,[['Hodiny','#8c3cff',280,'slime'],['Tekutina','#e8344a',740,'silk',ak],['Explózia','#f2c31d',1200,'leaf'],['Záblesk','#2ee04a',4000,'slime'],['Reťaz','#c4202c',10700,'slime',glove],['Zlatá niť','#ff9b1f',27000,'gold',awp]]);
+series('Kráľovské bedne','chest',knife,[['Dýky','#d9a520',60,'silk'],['Energia','#2b47e0',60,'silk',ak],['Technika','#c8202e',60,'silk'],['Striebro','#aab2c2',70,'gems',rifle],['Iskra','#e3ab17',180,'silk'],['Žetón','#4a4a55',260,'gems'],['Signál','#6a2ca8',280,'silk',awp],['Lord','#d81e5b',370,'gems']]);
+series('Farmárske bedne','chest',rifle,[['Kurník','#8a6a45',15,'hay'],['Zlatý výstrel','#cfa66a',20,'hay'],['Šťastné kvok','#8b4a2f',30,'hay',pistol],['Slnečnica','#f0c020',40,'leaf',awp],['Vajíčková smršť','#e8702a',50,'hay',knife]]);
+series('Zlatá zóna','chest',rifle,[['Zlatá trefa','#e8b32a',2000,'gold',awp],['Obsidián','#d9a21c',5000,'gold',pistol],['Skryté klenoty','#f0bd33',7500,'gold',awp],['Veľká cena','#e3a925',10000,'gold',ak],['Sladký život','#f5c542',15000,'gold'],['Rubínový šíp','#dca01e',20000,'gold']]);
+series('Nálepkové kapsuly','capsule',sticker,[['Apex','#e81e78',280],['Prime','#28b8ee',650],['Alpha','#d8262a',1400],['Immortal','#5a22c8',3700]]);
+series('Zbraňové medailóny','medal',rifle,[['Milspec','#4b69ff',25,0,i=>i.cat!==8],['AWP','#e0342b',320,0,awp],['M4','#2fd058',360,0,i=>i.name.startsWith('M4')],['AK-47','#ff9b1f',370,0,ak],['Zakázané','#b64dff',800,0,i=>i.r===3&&i.cat!==8],['Tajné','#eb4b4b',2500,0,i=>i.r===5&&i.cat<7]]);
+series('Špeciály','neon',pistol,[['Nový vek','#9b5cff',25],['Ľadový výbuch','#27d3ff',30,0,rifle],['Zuby','#b23cff',52,0,i=>i.cat===6],['Beštia','#18c8c8',60,0,awp],['Lavína','#2fa8ff',70],['Fixka','#ff6a4a',90,0,rifle],['Banán','#ffb400',100],['Diablo','#ff5a10',104,0,awp],['Guľka','#ff2222',110],['Potkany','#d6b400',170,0,awp],['Gradient','#ff2fa0',290,0,knife],['Mafia','#8fd11f',280]]);
+SERIES.forEach(c=>{if(c.style==='medal'&&c.name==='Milspec')c.only=i=>i.r===2;if(c.name==='AWP')c.only=awp;if(c.name==='M4')c.only=i=>i.name.startsWith('M4');if(c.name==='AK-47')c.only=ak;if(c.name==='Zakázané')c.only=i=>i.r===3;if(c.name==='Tajné')c.only=i=>i.r===5;if(c.style==='capsule')c.only=sticker});
+SERIES.forEach((c,n)=>XCASES.push(Object.assign(xc(c),{n})));
+function seriesArt(c){
+  const all=build(c).tiers.flat().map(k=>I[k]), fit=all.filter(i=>c.weapon(i)), top=(fit.length?fit:all).at(-1), id='s'+c.n;
+  const img=top?`<img class="gun" ${pic(top.img)}>`:'';
+  const back=c.style==='chest'?chest(c,id):c.style==='capsule'?capsule(c,id):c.style==='medal'?medal(c):neon(c);
+  return `<div class="xa sx ${c.style}" style="--g:${c.col}">${back}${img}</div>`;
+}
 function art(c){
+  if(c.style)return seriesArt(c);
+  if(c.scene){
+    const l=build(c).tiers.flat().map(k=>I[k]).filter(i=>c.weapon(i)), top=(l.length?l:build(c).tiers.flat().map(k=>I[k])).at(-1);
+    return `<div class="xa adv" style="--g:${c.col}">${advSvg(c)}${top?`<img class="gun" ${pic(top.img)}>`:''}${advHands(c)}</div>`;
+  }
   const b=build(c), top=c.target?null:[...b.tiers].reverse().find(g=>g.length);
   return `<div class="xa" style="--g:${c.col}"><svg class="fx" viewBox="0 0 200 180">${FX[c.fx]}</svg>
   <svg class="bx" viewBox="0 0 200 180"><path d="M30 104L46 90H154L170 104Z" fill="#4a5064"/><rect x="30" y="104" width="140" height="62" rx="6" fill="#2b2f3f"/><rect x="30" y="112" width="140" height="6" fill="var(--g)"/><path d="M48 104V166M152 104V166" stroke="#171a25" stroke-width="10"/><rect x="88" y="108" width="24" height="18" rx="3" fill="#d9deea"/><text x="100" y="151" text-anchor="middle" fill="var(--g)" font-size="17" font-weight="800" letter-spacing="2">${c.target?'MYSTERY':c.name.toUpperCase()}</text></svg>
@@ -342,7 +492,7 @@ function home(){
   app.innerHTML=`<div class="bar"><input id="q" placeholder="Hľadať bedňu alebo skin"><select id="so"><option value="new">Najnovšie</option><option value="lo">Najlacnejšie</option><option value="hi">Najdrahšie</option></select></div><div id="xlist"></div><h2 class="sec">Steam bedne</h2><div id="list"></div>`;
   const draw=()=>{
     const q=$('#q').value.toLowerCase(), so=$('#so').value;
-    $('#xlist').innerHTML=['Mystery bedne','Zbraňové bedne'].map(g=>{const x=XCASES.filter(c=>c.group===g&&(!q||c.name.toLowerCase().includes(q)));return x.length?`<h2 class="sec">${g}</h2><div class="xg">${x.map(c=>`<button class="xt" data-x="${XCASES.indexOf(c)}">${art(c)}<span class="xp">${casePrice(c)?money(casePrice(c)):'čakám na ceny'}</span><br>${c.name}</button>`).join('')}</div>`:''}).join('');
+    $('#xlist').innerHTML=['★ Bestsellery','Dobrodružné bedne','Imperial bedne','Farebné bedne','Kráľovské bedne','Mystery bedne','Zbraňové bedne','Zbraňové medailóny','Špeciály','Farmárske bedne','Nálepkové kapsuly','Zlatá zóna'].map(g=>{const x=XCASES.filter(c=>c.group===g&&(!q||c.name.toLowerCase().includes(q)));return x.length?`<h2 class="sec">${g}</h2><div class="xg${g==='Mystery bedne'||g==='Zbraňové bedne'?'':' advg'}${g==='Špeciály'||g==='★ Bestsellery'?' tall':''}">${x.map(c=>`<button class="xt" data-x="${XCASES.indexOf(c)}">${art(c)}<span class="xp">${casePrice(c)?money(casePrice(c)):'čakám na ceny'}</span><br>${c.name}</button>`).join('')}</div>`:''}).join('');
     document.querySelectorAll('.xt').forEach(e=>e.onclick=()=>go(()=>openCase(XCASES[e.dataset.x])));
     let l=CASES.filter(c=>!q||c.name.toLowerCase().includes(q)||priceList(c).some(i=>i.name.toLowerCase().includes(q)));
     if(so!=='new')l=[...l].sort((a,b)=>(casePrice(a)-casePrice(b))*(so==='lo'?1:-1));
@@ -612,6 +762,43 @@ function upgrade(){
   };
   mine();top();targets();
 }
+/* režim Swipe: výmena skinu 50:50 za lacnejší alebo drahší */
+let swId=null, swD=40;
+function swipe(){
+  view=swipe;
+  const d=S.inv.find(x=>x.id===swId&&val(x)), v=d?val(d):0;
+  const all=allSkins();
+  const near=t=>{const l=all.filter(x=>x.p<=t).slice(0,6);return l.length&&l[0].p>=t*.6?l[Math.floor(rnd()*l.length)]:null};
+  const k=swD/100, lo=d?near(v*(.95-k)):null, hi=d?near(v*(.95+k)):null, ok=lo&&hi;
+  const side=(x,t,c)=>`<div class="sws ${c}"><small>${t}<br><b>Šanca 50 %</b></small>${x?`<div class="pick">${small(I[x.i],x.w,x.s,x.p)}</div>`:'<div class="swq">?</div>'}</div>`;
+  app.innerHTML=`<div class="sw"><div class="swc"><label>Rozdiel cien (šanca 50 % / 50 %)</label><input type="range" id="swr" min="15" max="90" value="${swD}"><div class="swl"><span>Malý rozdiel</span><span>Veľký rozdiel</span></div>
+  <button class="pri" id="swgo" ${ok?'':'disabled'}>Potiahnuť</button><p id="swm">${d&&!ok?'K tomuto skinu sa nenašla dvojica. Vyber drahší skin alebo zmeň rozdiel.':'Potiahni kartu doľava alebo doprava a skús skin vymeniť za lepší.'}</p></div>
+  <div class="swt">${side(lo,'Nižšia hodnota','lo')}<div class="swm" id="swcard">${d?small(I[d.i],d.w,d.s,v):'<span>＋<br>Pridaj skin na výmenu z inventára</span>'}</div>${side(hi,'Vyššia hodnota','hi')}</div></div>
+  <h3>Inventár (${S.inv.filter(val).length})</h3><div class="items" id="swi">${S.inv.filter(val).map(x=>`<div class="pick${x.id===swId?' on':''}" data-id="${x.id}">${small(I[x.i],x.w,x.s,val(x))}</div>`).join('')||'<p class="stats">Na hranie potrebuješ skiny. Otvor bedňu a potom sa sem vráť.</p>'}</div>`;
+  $('#swr').onchange=e=>{if(!busy){swD=+e.target.value;swipe()}};
+  $('#swi').querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(busy)return;swId=e.dataset.id;swipe();scrollTo(0,0)});
+  const play=()=>{
+    if(busy||!ok||!S.inv.includes(d))return;
+    busy=true;
+    const up=rnd()<.5, x=up?hi:lo, it=I[x.i];
+    const nw={id:Date.now().toString(36)+Math.floor(rnd()*1e9).toString(36),i:x.i,w:x.w,s:x.s,f:null,p:Math.floor(rnd()*1000)};
+    if(x.w>=0){const lim=[0,.07,.15,.38,.45,1],a=Math.max(it.mn,lim[x.w]),b=Math.min(it.mx,lim[x.w+1]);nw.f=+(a+rnd()*(b-a)).toFixed(5)}
+    S.inv.splice(S.inv.indexOf(d),1,nw);save();head();
+    $('#swgo').disabled=true;beep(420);
+    $('#swcard').classList.add(up?'goR':'goL');
+    setTimeout(()=>{busy=false;swId=nw.id;if(view!==swipe)return;
+      $('#swcard').className='swm got '+(up?'hi':'lo');$('#swcard').innerHTML=small(it,nw.w,nw.s,x.p);
+      $('#swm').textContent=(up?'Výhra! Získal si ':'Nevyšlo. Dostal si ')+it.name+' ('+money(x.p)+').';beep(up?880:200,.3,.1);
+      setTimeout(()=>{if(view===swipe&&!busy){const m=$('#swm').textContent;swipe();$('#swm').textContent=m}},1600)},700);
+  };
+  $('#swgo').onclick=play;
+  let x0=null;const card_=$('#swcard');
+  if(ok){card_.onpointerdown=e=>{x0=e.clientX;card_.setPointerCapture(e.pointerId)};
+  card_.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>60)play();x0=null}}
+}
+$('.logo').onclick=()=>{if(!busy){$('#dlg').close();go(home)}};
+$('.logo').tabIndex=0;$('.logo').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+$('#nSw').onclick=()=>{if(!busy)go(swipe)};
 $('#nUp').onclick=()=>{if(!busy)go(upgrade)};
 $('#nHome').onclick=()=>{if(!busy)go(home)};
 $('#nMkt').onclick=()=>{if(!busy){mc=-1;mt='';go(market)}};
