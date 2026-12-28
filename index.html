@@ -256,6 +256,37 @@ header #nHome,header #nMkt,header #nUp,header #nSw,header #nInv{order:5;flex:1 1
 .motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}.motes b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--g);box-shadow:0 0 8px 2px var(--g);animation:mote linear infinite}
 @keyframes mote{from{transform:translateY(0);opacity:0}20%{opacity:.9}to{transform:translateY(-75vh);opacity:0}}
 .flash{animation-delay:calc(3.05s*var(--q))!important;z-index:3}
+/* 3D efekt */
+.d3{position:relative;width:100%;transform-style:preserve-3d;animation:sway 6s ease-in-out infinite;touch-action:none;cursor:grab}.d3.held{animation:none;cursor:grabbing}
+@keyframes sway{0%,100%{transform:rotateY(-24deg) rotateX(4deg)}50%{transform:rotateY(24deg) rotateX(-4deg)}}
+.skp{perspective:1100px;touch-action:none}
+.skp .d3 img{display:block;width:100%;max-height:38vh;object-fit:contain;animation:none;-webkit-user-drag:none;user-select:none}
+.skp .d3 img.face{position:relative;transform:translateZ(8px);filter:drop-shadow(0 22px 20px #0008)}
+.skp .d3 img.side{position:absolute;inset:0;height:100%;transform:translateZ(calc(8px - var(--n)*2.4px));filter:brightness(.42)}
+.hint{color:#9aa1ba;font-size:12px}
+.it img,.pvg .ph img{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02);transition:transform .15s;filter:drop-shadow(0 10px 7px #000a)}
+.it:hover img,.pvg>div:hover img{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.18) translateZ(10px);animation:none}
+.items .it img,.mini .it img{animation:idle3d 5s ease-in-out infinite}.items .it:nth-child(2n) img{animation-delay:-2.5s}.items .it:hover img{animation:none}
+@keyframes idle3d{0%,100%{transform:perspective(500px) rotateY(-16deg)}50%{transform:perspective(500px) rotateY(16deg) translateY(-2px)}}
+.xa{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+/* krajšie pozadia */
+body{background:
+ radial-gradient(1000px 600px at 8% -8%,#7c4dff33,transparent 70%),
+ radial-gradient(900px 560px at 100% 12%,#ff8a1f22,transparent 70%),
+ radial-gradient(800px 700px at 50% 110%,#12c2e922,transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 1L55 17V49L28 65L1 49V17ZM28 65V97' fill='none' stroke='%23ffffff' stroke-opacity='.035'/%3E%3C/svg%3E"),
+ #090a12;background-attachment:fixed}
+#stage.open,#stage.unlock:not(.pre),#stage.unlock.pre,#stage.multi,dialog.inspect,#zoom{background:
+ radial-gradient(ellipse 60% 42% at 50% 50%,color-mix(in srgb,var(--g,#7c4dff) 34%,transparent),transparent 72%),
+ radial-gradient(700px 420px at 12% 8%,#3d2a9966,transparent 70%),
+ radial-gradient(700px 420px at 90% 92%,#b4531a44,transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 1L55 17V49L28 65L1 49V17ZM28 65V97' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E"),
+ linear-gradient(#0d0e1c,#141530 50%,#0a0a12)}
+#stage .strip .it{background:linear-gradient(180deg,#1b1d30 35%,color-mix(in srgb,var(--c) 45%,#14152a));border:1px solid #ffffff14;border-bottom:5px solid var(--c);box-shadow:0 14px 30px #0008}
+#stage.multi .reels{background:#0006;border-block:1px solid #ffffff14}
+.scene{background:radial-gradient(ellipse 50% 45% at 50% 62%,#7c4dff55,transparent),linear-gradient(#15172b,#1d1f3a 62%,#0f1020 63%,#0b0c16)!important;border:1px solid #ffffff12}
+.skv .skp{position:relative}
+.skv .skp:before{content:"";position:absolute;inset:5% 12%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),transparent);z-index:-1}
 </style></head><body>
 <header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nSw">Swipe</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
 <nav id="cats"></nav><div id="warn" hidden></div><main id="app"></main><div id="stage"></div><dialog id="dlg"></dialog>
@@ -702,7 +733,8 @@ document.addEventListener('click',e=>{
 function skinView(w,cname,stat){
   const it=I[w.i],v=val(w),local=window.LOCAL?'obrazky/'+fh(it.img)+'.png':it.img;
   return `<div class="skv" style="--c:${RC[it.r]}"><div class="skh">${w.s?'<span class="st">StatTrak™</span>':''}<h2>${it.name}</h2><p>${cname||''}</p><i></i></div>
-  <div class="skp"><img src="${big(it)}" alt="${it.name}" onerror="this.onerror=null;this.src='${local}'"></div>
+  <div class="skp" onclick="event.stopPropagation()"><div class="d3">${[7,6,5,4,3,2,1,0].map(n=>`<img style="--n:${n}" class="${n?'side':'face'}" src="${big(it)}" alt="${n?'':it.name}" draggable="false" onerror="this.onerror=null;this.src='${local}'">`).join('')}</div></div>
+  <small class="hint">ťahaj prstom alebo myšou a otáčaj</small>
   ${stat?info(it):info(it,w)}${wearTabs(it,stat?-1:w.w)}<p class="ski"><b>${stat&&w.w>=0?'':v?money(v):'cena neznáma'}</b></p></div>`;
 }
 function result(wins,c){
@@ -921,6 +953,23 @@ function swipe(){
 }
 $('.logo').onclick=()=>{if(!busy){$('#dlg').close();go(home)}};
 $('.logo').tabIndex=0;$('.logo').onkeydown=e=>{if(e.key==='Enter')e.target.click()};
+/* 3D pohľad: ťahaním otáčaj, karty sa nakláňajú za kurzorom */
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const p=e.target.closest&&e.target.closest('.skp');if(!p)return;
+  const d=p.firstElementChild;drag={d,x:e.clientX,y:e.clientY,ry:+d.dataset.ry||0,rx:+d.dataset.rx||0};
+  d.classList.add('held');p.setPointerCapture(e.pointerId);e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+  if(drag){
+    const ry=Math.max(-55,Math.min(55,drag.ry+(e.clientX-drag.x)*.35)), rx=Math.max(-30,Math.min(30,drag.rx-(e.clientY-drag.y)*.25));
+    drag.d.dataset.ry=ry;drag.d.dataset.rx=rx;drag.d.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;return;
+  }
+  const c=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.it,.xt,.pvg>div');
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*44+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*30+'deg')}
+});
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>drag=null);
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.it,.xt,.pvg>div');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
 $('#nSw').onclick=()=>{if(!busy)go(swipe)};
 $('#nUp').onclick=()=>{if(!busy)go(upgrade)};
 $('#nHome').onclick=()=>{if(!busy)go(home)};
