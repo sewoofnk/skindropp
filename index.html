@@ -189,6 +189,58 @@ dialog.inspect[open],#zoom{display:flex;flex-direction:column;align-items:center
 .swm.got{transition:none;box-shadow:0 0 0 3px #ff4a5c}.swm.got.hi{box-shadow:0 0 0 3px #6ee787,0 0 30px #6ee78777}
 .logo{cursor:pointer}
 @media(min-width:901px){.xg.tall{grid-template-columns:repeat(6,1fr)}}
+.xt.chead{display:block;margin:0;cursor:pointer}.xt.chead img{width:100%;aspect-ratio:300/230;object-fit:contain;height:auto}
+/* === nový vzhľad === */
+:root{--bg:#0b0c12;--panel:#151722;--panel2:#1f2231;--line:#2b2f42;--txt:#f2f3f8;--mut:#9aa1ba;--acc:#ffb22e;--acc2:#8b5cff}
+html{scroll-behavior:smooth;scrollbar-color:#343a52 var(--bg)}
+body{background:radial-gradient(900px 500px at 12% -5%,#8b5cff22,transparent 70%),radial-gradient(800px 460px at 95% 8%,#ffb22e18,transparent 70%),var(--bg);background-attachment:fixed;font-family:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;padding:20px 16px}
+button{border-radius:12px;font-weight:600;transition:transform .15s,background .15s,box-shadow .15s,filter .15s}
+button:active:not(:disabled){transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:linear-gradient(135deg,#ffd166,#ff9d1f);box-shadow:0 6px 18px #ff9d1f44}
+header{gap:8px;padding:12px 20px;background:#0d0e16cc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10;box-shadow:0 8px 24px #0006}
+.logo{font-size:23px;letter-spacing:2px}.logo b{background:linear-gradient(90deg,#ffd166,#ff7a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header button{background:transparent;color:var(--mut);padding:9px 14px}header button:hover:not(:disabled){background:#ffffff0d;color:var(--txt)}
+header button.act,header button.act:hover:not(:disabled){background:linear-gradient(135deg,#8b5cff,#5b34d6);color:#fff;box-shadow:0 4px 14px #8b5cff55}
+header #nBonus{background:#22c55e1c;color:#7ee8a2;border:1px solid #22c55e44}
+.bal{border-radius:12px;background:linear-gradient(#1d2030,#161823);border-color:#ffb22e44;color:#ffd58a}
+nav#cats{background:#10111acc;border-color:#ffffff0d}
+input,select{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--txt);min-height:44px}
+input[type=range]{min-height:0;border:0!important;background:transparent!important;accent-color:var(--acc)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 32px;margin-bottom:16px;background:linear-gradient(120deg,#2a1c58,#1a1630 55%,#3a2210);border:1px solid #ffffff14;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero:after{content:"";position:absolute;right:-60px;top:-90px;width:320px;height:320px;border-radius:50%;border:34px solid #ffb22e14;box-shadow:0 0 0 36px #8b5cff12;pointer-events:none}
+.hero h1{font-size:clamp(24px,4vw,38px);line-height:1.1;letter-spacing:-.5px}.hero p{color:#c9c5e6;margin-top:6px;max-width:520px}
+.hero .hs{display:flex;gap:10px;position:relative;z-index:1}.hero .hs div{background:#0006;border:1px solid #ffffff14;border-radius:14px;padding:10px 18px;text-align:center}.hero .hs b{display:block;font-size:22px;color:#ffd58a}.hero .hs small{color:var(--mut)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-top:10px;scrollbar-width:none}.jump button{flex:0 0 auto;font-size:13px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:30px}
+.sec{display:flex;align-items:center;gap:14px;text-align:left;font-size:15px;letter-spacing:2px;margin:34px 0 14px;scroll-margin-top:150px}
+.sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#8b5cff66,transparent)}
+.sec:before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(#ffd166,#ff7a1f)}
+.xg{gap:12px}
+.xt,.xt.chead{position:relative;display:block;background:linear-gradient(180deg,#1a1c2a,#12131c);border:1px solid #ffffff0f;border-radius:18px;padding:34px 10px 12px;font-size:13px;font-weight:700;color:var(--txt);overflow:hidden}
+.xt:hover{transform:translateY(-5px);border-color:#8b5cff88;box-shadow:0 14px 30px #0008,0 0 22px #8b5cff33;filter:none}
+.xt>br{display:none}
+.xt .xp,.advg .xt .xp,.tall .xt .xp{position:absolute;right:8px;top:8px;margin:0;z-index:2;background:#000a;border:1px solid #ffb22e55;color:#ffd58a;border-radius:9px;padding:3px 9px;font-size:12px}
+.xt .xa,.xt>img{margin-bottom:10px}
+.tall .xt:has(.xa.neon){padding:0 0 12px}.tall .xa.neon{border-radius:0}
+.it{border-radius:14px!important;transition:transform .15s,box-shadow .15s}
+.items .it:hover,.mini .it:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0007}
+.scene{border-radius:22px;overflow:hidden}
+.ctrl{gap:8px}.ctrl button{min-width:48px}
+.sw .swc,.sw .swt{background:linear-gradient(180deg,#1a1c2a,#12131c);border:1px solid #ffffff0f;border-radius:18px}
+dialog{border-radius:20px!important;border:1px solid #ffffff1a!important;box-shadow:0 30px 80px #000c}
+dialog::backdrop{background:#05060acc;backdrop-filter:blur(6px)}
+footer{margin-top:40px;padding:24px 16px;border-top:1px solid #ffffff0d;color:var(--mut)}
+@media(max-width:600px){header{padding:10px;gap:4px}header button{padding:8px 9px;font-size:13px}.hero{padding:20px}.hero .hs div{padding:8px 12px}.sec{scroll-margin-top:220px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:700px){
+header{flex-wrap:wrap;padding:8px;gap:4px;row-gap:6px}
+header .logo{font-size:17px;letter-spacing:1px;order:0}header .bal{order:1;padding:5px 10px;font-size:13px}header #nBonus{order:2;font-size:12px;padding:6px 9px}
+header #nSnd,header #nRef{order:3;padding:6px 3px}
+header:after{content:"";order:4;flex-basis:100%;height:0}
+header #nHome,header #nMkt,header #nUp,header #nSw,header #nInv{order:5;flex:1 1 auto;padding:7px 4px;font-size:13px}
+#cats{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}#cats .cat{flex:0 0 auto}
+.hero{padding:16px}.hero h1{font-size:22px}.hero p{display:none}.sec{scroll-margin-top:110px}}
 </style></head><body>
 <header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nSw">Swipe</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
 <nav id="cats"></nav><div id="warn" hidden></div><main id="app"></main><div id="stage"></div><dialog id="dlg"></dialog>
@@ -291,6 +343,11 @@ function beep(f,d=.04,vol=.05){
   if(!S.snd)return;
   try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=vol;g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}
 }
+function tabs(){
+  const on=view===market?'nMkt':view===upgrade?'nUp':view===swipe?'nSw':view===inventory?'nInv':'nHome';
+  for(const id of ['nHome','nMkt','nUp','nSw','nInv'])$('#'+id).classList.toggle('act',id===on);
+}
+new MutationObserver(()=>tabs()).observe(document.querySelector('#app'),{childList:true});
 function head(){
   $('#bal').textContent=money(S.bal);$('#cnt').textContent=S.inv.length;$('#nSnd').textContent=S.snd?'🔊':'🔇';
   const left=S.bonus+BONUS_MS-Date.now();
@@ -489,15 +546,17 @@ const go=v=>{view=v;v();scrollTo(0,0)};
 const priceList=c=>c.tiers.flat().map(k=>I[k]);
 function home(){
   view=home;
-  app.innerHTML=`<div class="bar"><input id="q" placeholder="Hľadať bedňu alebo skin"><select id="so"><option value="new">Najnovšie</option><option value="lo">Najlacnejšie</option><option value="hi">Najdrahšie</option></select></div><div id="xlist"></div><h2 class="sec">Steam bedne</h2><div id="list"></div>`;
+  app.innerHTML=`<div class="hero"><div><h1>Otvor bedňu, vylepši skiny</h1><p>Simulátor s fiktívnymi peniazmi. Vyber si bedňu a skús šťastie.</p></div><div class="hs"><div><b>${CASES.length+XCASES.length}</b><small>bední</small></div><div><b>${S.opened}</b><small>otvorených</small></div></div></div><div class="bar"><input id="q" placeholder="Hľadať bedňu alebo skin"><select id="so"><option value="new">Najnovšie</option><option value="lo">Najlacnejšie</option><option value="hi">Najdrahšie</option></select></div><div class="jump" id="jump"></div><div id="xlist"></div><h2 class="sec">Steam bedne</h2><div id="list"></div>`;
   const draw=()=>{
     const q=$('#q').value.toLowerCase(), so=$('#so').value;
     $('#xlist').innerHTML=['★ Bestsellery','Dobrodružné bedne','Imperial bedne','Farebné bedne','Kráľovské bedne','Mystery bedne','Zbraňové bedne','Zbraňové medailóny','Špeciály','Farmárske bedne','Nálepkové kapsuly','Zlatá zóna'].map(g=>{const x=XCASES.filter(c=>c.group===g&&(!q||c.name.toLowerCase().includes(q)));return x.length?`<h2 class="sec">${g}</h2><div class="xg${g==='Mystery bedne'||g==='Zbraňové bedne'?'':' advg'}${g==='Špeciály'||g==='★ Bestsellery'?' tall':''}">${x.map(c=>`<button class="xt" data-x="${XCASES.indexOf(c)}">${art(c)}<span class="xp">${casePrice(c)?money(casePrice(c)):'čakám na ceny'}</span><br>${c.name}</button>`).join('')}</div>`:''}).join('');
-    document.querySelectorAll('.xt').forEach(e=>e.onclick=()=>go(()=>openCase(XCASES[e.dataset.x])));
+    const hs=[...document.querySelectorAll('#xlist .sec'),...document.querySelectorAll('.sec')].filter((h,i,a)=>a.indexOf(h)===i);
+    $('#jump').innerHTML=hs.map((h,i)=>`<button data-j="${i}">${h.textContent}</button>`).join('');
+    $('#jump').querySelectorAll('button').forEach(b=>b.onclick=()=>hs[b.dataset.j].scrollIntoView());
+    document.querySelectorAll('.xt[data-x]').forEach(e=>e.onclick=()=>go(()=>openCase(XCASES[e.dataset.x])));
     let l=CASES.filter(c=>!q||c.name.toLowerCase().includes(q)||priceList(c).some(i=>i.name.toLowerCase().includes(q)));
     if(so!=='new')l=[...l].sort((a,b)=>(casePrice(a)-casePrice(b))*(so==='lo'?1:-1));
-    $('#list').innerHTML=l.map(c=>`<section class="case" style="--c:var(--acc)"><div class="chead" tabindex="0" data-k="${CASES.indexOf(c)}"><img ${pic(c.img)}><div><h3>${c.name}</h3><span class="price">${casePrice(c)?money(casePrice(c)):'cena neznáma'}</span><br><button class="pri" tabindex="-1">Otvoriť</button></div></div>
-    <div class="label">Obsahuje jedno z nasledujúcich</div><div class="mini">${priceList(c).map(i=>card(i,`<div class="v">${fromPrice(i)?'od '+money(fromPrice(i)):'–'}</div>`)).join('')}</div></section>`).join('')||'<p class="stats">Nič sa nenašlo.</p>';
+    $('#list').innerHTML=l.length?`<div class="xg advg tall">${l.map(c=>`<button class="xt chead" data-k="${CASES.indexOf(c)}"><img ${pic(c.img)}><span class="xp">${casePrice(c)?money(casePrice(c)):'cena neznáma'}</span><br>${c.name}</button>`).join('')}</div>`:'<p class="stats">Nič sa nenašlo.</p>';
     document.querySelectorAll('.chead').forEach(e=>{e.onclick=()=>go(()=>openCase(CASES[e.dataset.k]));e.onkeydown=ev=>{if(ev.key==='Enter')e.click()}});
   };
   let tm;$('#q').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,200)};$('#so').onchange=draw;draw();
@@ -615,7 +674,7 @@ function inventory(){
   const total=S.inv.reduce((a,d)=>a+val(d),0), back=S.inv.reduce((a,d)=>a+net(val(d)),0);
   app.innerHTML=`<h2>Inventár · ${money(total)}</h2><div class="stats">Otvorené bedne: ${S.opened} · minuté na bedne: ${money(S.spent)} · hodnota dropov: ${money(S.won)}${S.best?` · najlepší drop: ${S.best.n} (${money(S.best.v)})`:''}</div>
   <div class="ctrl"><button class="pri" id="all" ${back?'':'disabled'}>Predať všetko za ${money(back)}</button><button id="reset">Začať odznova</button></div>
-  <div class="items">${S.inv.map(d=>dropCard(d,`<button data-id="${d.id}" ${val(d)?'':'disabled'}>Predať za ${money(net(val(d)))}</button>`)).join('')||'<p class="stats">Zatiaľ nič.</p>'}</div>`;
+  <div class="items">${S.inv.map(d=>dropCard(d,`<button data-id="${d.id}" ${val(d)?'':'disabled'}>${val(d)?"Predať za "+money(net(val(d))):"Cena neznáma"}</button>`)).join('')||'<p class="stats">Zatiaľ nič.</p>'}</div>`;
   app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sell([b.dataset.id]);const y=scrollY;inventory();scrollTo(0,y)});
   $('#all').onclick=()=>{if(confirm('Predať celý inventár?')){sell(S.inv.map(d=>d.id));inventory()}};
   $('#reset').onclick=()=>{if(confirm('Vymazať inventár aj štatistiky?')){S={bal:START,inv:[],bonus:0,opened:0,spent:0,won:0,best:null,snd:S.snd};save();head();inventory()}};
