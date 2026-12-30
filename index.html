@@ -297,7 +297,7 @@ body{background:
 </style></head><body>
 <header><div class="logo">SKIN<b>DROP</b></div><button id="nHome">Bedne</button><button id="nMkt">Trh</button><button id="nUp">Upgrade</button><button id="nSw">Swipe</button><button id="nInv">Inventár (<span id="cnt">0</span>)</button><button id="nSnd" aria-label="Zvuk">🔊</button><button id="nRef" aria-label="Obnoviť ceny">↻</button><button id="nPromo" aria-label="Promo kód" title="Promo kód">🎟️</button><button id="nBonus">🎁</button><div class="bal">💵 <span id="bal"></span></div></header>
 <nav id="cats"></nav><div id="warn" hidden></div><main id="app"></main><div id="stage"></div><dialog id="dlg"></dialog><dialog id="promo" aria-labelledby="pTit"><form id="pForm"><h3 id="pTit">🎟️ Promo kód</h3><input id="pCode" placeholder="Zadaj kód" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"><p id="pMsg" role="status"></p><div class="ctrl"><button class="pri">Použiť</button><button type="button" id="pClose">Zavrieť</button></div></form></dialog>
-<footer>Simulátor na zábavu. Peniaze sú fiktívne, nedajú sa vložiť ani vybrať. <span id="upd"></span><br>Data by <a href="https://tastyrock.com" target="_blank" rel="noopener">TastyRock</a> · Nesúvisí so spoločnosťou Valve.<div class="sig">SkinDrop v1.4 · <b>OLEJNIK</b></div></footer>
+<footer>Simulátor na zábavu. Peniaze sú fiktívne, nedajú sa vložiť ani vybrať. <span id="upd"></span><br>Data by <a href="https://tastyrock.com" target="_blank" rel="noopener">TastyRock</a> · Nesúvisí so spoločnosťou Valve.<div class="sig">SkinDrop v1.5 · <b>OLEJNIK</b></div></footer>
 <script src="obrazky/ok.js" onerror="this.remove()"></script>
 <script src="modely/ak47.js" onerror="this.remove()"></script>
 <script src="modely/zoznam.js" onerror="this.remove()"></script>
@@ -437,6 +437,15 @@ function beep(f,d=.04,vol=.05){
   if(!S.snd)return;
   try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=vol;g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}
 }
+/* cinknutie, keď bunka prejde cez čiaru */
+function ding(){
+  if(!S.snd)return;
+  try{actx=actx||new AudioContext();const t=actx.currentTime;
+    for(const [f,v] of [[1760,.16],[2637,.08],[4186,.03]]){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.23)}
+  }catch(e){}
+}
+/* telefóny pustia zvuk až po dotyku, preto ho zapneme hneď pri prvom ťuknutí */
+for(const ev of ['pointerdown','keydown'])addEventListener(ev,()=>{try{if(S.snd){actx=actx||new AudioContext();if(actx.state!=='running')actx.resume()}}catch(e){}},true);
 function tabs(){
   const on=view===market?'nMkt':view===upgrade?'nUp':view===swipe?'nSw':view===inventory?'nInv':'nHome';
   for(const id of ['nHome','nMkt','nUp','nSw','nInv'])$('#'+id).classList.toggle('act',id===on);
@@ -715,7 +724,7 @@ function openCase(c){
       t0=t0||t;const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);
       strips.forEach(o=>o.s.style.transform=`translateX(${o.from+(o.to-o.from)*e}px)`);
       const o=strips[0],n=Math.floor((o.mid-(o.from+(o.to-o.from)*e))/o.step);
-      if(n!==last){last=n;beep(520)}
+      if(n!==last){if(last>=0)ding();last=n}
       if(k<1)return requestAnimationFrame(frame);
       setTimeout(()=>{st.className='';st.innerHTML='';document.body.style.overflow='';busy=false;head();btn();result(wins,c)},fast?300:900);
     });
